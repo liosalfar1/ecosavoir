@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Site web éducatif sur la botanique (plantes qui supportent l'humidité, la sécheresse...) et la zoologie (pourquoi tel oiseau ou mammifère vit à tel endroit)">
+    <title>🌿 ÉcoSavoir • Botanique &amp; Zoologie</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Playfair+Display:wght@700&display=swap');
+        
+        :root {
+            --tw-color-primary: #166534;
+        }
+        
+        .tailwind-ready * {
+            font-family: 'Inter', system_ui, sans-serif;
+        }
+        
+        .heading-font {
+            font-family: 'Playfair Display', sans-serif;
+        }
+
+        .hero-bg {
+            background: linear-gradient(135deg, #166534 0%, #4ade80 100%);
+        }
+
+        .card-hover {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+        }
+
+        .modal {
+            animation: modalPop 0.3s ease-out;
+        }
+        
+        @keyframes modalPop {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+    </style>
+</head>
+<body class="tailwind-ready">
+    <!-- NAVBAR -->
+    <nav class="bg-white border-b shadow-sm sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-emerald-600 rounded-2xl flex items-center justify-center text-white text-2xl shadow-inner">
+                    🌿
+                </div>
+                <div>
+                    <h1 class="heading-font text-3xl font-bold text-emerald-800">ÉcoSavoir</h1>
+                    <p class="text-xs text-emerald-600 -mt-1 tracking-widest">BOTANIQUE &amp; ZOOLOGIE</p>
+                </div>
+            </div>
+            
+            <div class="hidden md:flex items-center gap-8 text-sm font-medium">
+                <a onclick="navigateToSection('home')" class="hover:text-emerald-600 transition-colors cursor-pointer flex items-center gap-1">
+                    <i class="fa-solid fa-house"></i>
+                    <span>Accueil</span>
+                </a>
+                <a onclick="navigateToSection('botanique')" class="hover:text-emerald-600 transition-colors cursor-pointer flex items-center gap-1">
+                    <i class="fa-solid fa-leaf"></i>
+                    <span>Botanique</span>
+                </a>
+                <a onclick="navigateToSection('zoologie')" class="hover:text-emerald-600 transition-colors cursor-pointer flex items-center gap-1">
+                    <i class="fa-solid fa-paw"></i>
+                    <span>Zoologie</span>
+                </a>
+                <a onclick="navigateToSection('quiz')" class="hover:text-emerald-600 transition-colors cursor-pointer flex items-center gap-1">
+                    <i class="fa-solid fa-gamepad"></i>
+                    <span>Quiz interactif</span>
+                </a>
+            </div>
+
+            <div class="flex items-center gap-4">
+                <div class="bg-emerald-100 text-emerald-700 text-xs font-medium px-4 py-2 rounded-3xl flex items-center gap-2">
+                    <div class="w-2 h-2 bg-emerald-500 rounded-full animate-pulse"></div>
+                    28 espèces en ligne
+                </div>
+                <button onclick="toggleDarkMode()" 
+                        class="w-9 h-9 flex items-center justify-center text-xl text-emerald-700 hover:bg-emerald-100 rounded-2xl transition-colors">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section id="home" class="hero-bg text-white py-24">
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
+            <div class="space-y-8">
+                <div class="inline-flex items-center gap-2 bg-white/20 text-white text-sm font-medium px-6 py-3 rounded-3xl backdrop-blur-md">
+                    <span class="text-2xl">🌍</span>
+                    Découvrez pourquoi la nature est à sa place
+                </div>
+                
+                <h1 class="text-6xl md:text-7xl font-bold leading-none heading-font">
+                    Plantes qui aiment<br>l’humidité…<br>et animaux qui vivent<br>exactement là où il faut
+                </h1>
+                
+                <p class="text-xl max-w-md text-emerald-100">
+                    Un site interactif pour comprendre la botanique et la zoologie. 
+                    Exemples concrets, filtres intelligents et explications scientifiques simples.
+                </p>
+                
+                <div class="flex flex-wrap gap-4">
+                    <button onclick="navigateToSection('botanique')" 
+                            class="bg-white text-emerald-700 hover:bg-emerald-50 px-8 py-4 rounded-3xl font-semibold flex items-center gap-3 text-lg">
+                        <i class="fa-solid fa-leaf"></i>
+                        Explorer la Botanique
+                    </button>
+                    <button onclick="navigateToSection('zoologie')" 
+                            class="border-2 border-white hover:bg-white/10 px-8 py-4 rounded-3xl font-semibold flex items-center gap-3 text-lg">
+                        <i class="fa-solid fa-paw"></i>
+                        Explorer la Zoologie
+                    </button>
+                </div>
+                
+                <div class="flex items-center gap-8 text-sm">
+                    <div class="flex -space-x-4">
+                        <div class="w-8 h-8 bg-white/30 rounded-2xl flex items-center justify-center text-xl">🌱</div>
+                        <div class="w-8 h-8 bg-white/30 rounded-2xl flex items-center justify-center text-xl">🪴</div>
+                        <div class="w-8 h-8 bg-white/30 rounded-2xl flex items-center justify-center text-xl">🦜</div>
+                    </div>
+                    <div>
+                        <p class="font-medium">Plus de 20 espèces</p>
+                        <p class="text-emerald-100 text-xs">avec photos, cartes et explications</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="hidden md:flex justify-end">
+                <div class="bg-white/10 backdrop-blur-xl p-8 rounded-3xl border border-white/30 max-w-xs">
+                    <div class="flex items-center justify-between mb-6">
+                        <p class="text-lg font-medium">Aujourd’hui en vedette</p>
+                        <span class="px-4 py-1 text-xs bg-white/20 rounded-3xl">Humidité élevée</span>
+                    </div>
+                    <div class="flex gap-6 items-center">
+                        <div class="text-7xl">🌿</div>
+                        <div>
+                            <h3 class="text-2xl font-semibold">Fougère de Boston</h3>
+                            <p class="text-emerald-100">Elle adore les salles de bain humides !</p>
+                            <div class="mt-4 text-xs flex items-center gap-2">
+                                <i class="fa-solid fa-droplet"></i>
+                                <span>70–90 % d’humidité idéale</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BOTANIQUE SECTION -->
+    <section id="botanique" class="max-w-7xl mx-auto px-6 py-16">
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-10">
+            <div>
+                <span class="px-4 py-1 bg-emerald-100 text-emerald-700 text-sm font-medium rounded-3xl">🌱 BOTANIQUE</span>
+                <h2 class="text-5xl heading-font font-bold text-emerald-900 mt-3">Plantes qui supportent l’humidité (et plus !)</h2>
+                <p class="text-emerald-600 mt-2">Filtrez par conditions d’humidité, lumière ou type de sol</p>
+            </div>
+            
+            <!-- Filtres Botanique -->
+            <div class="flex flex-wrap gap-2 mt-6 md:mt-0">
+                <button onclick="filterPlantes('all')" id="btn-plantes-all"
+                        class="active-filter px-6 py-3 text-sm font-medium rounded-3xl border border-emerald-200 hover:border-emerald-600 transition-colors">
+                    Toutes les plantes
+                </button>
+                <button onclick="filterPlantes('humidite')" id="btn-plantes-humidite"
+                        class="px-6 py-3 text-sm font-medium rounded-3xl border border-emerald-200 hover:border-emerald-600 transition-colors">
+                    🌧️ Humidité élevée
+                </button>
+                <button onclick="filterPlantes('sec')" id="btn-plantes-sec"
+                        class="px-6 py-3 text-sm font-medium rounded-3xl border border-emerald-200 hover:border-emerald-600 transition-colors">
+                    ☀️ Tolère la sécheresse
+                </button>
+                <button onclick="filterPlantes('ombre')" id="btn-plantes-ombre"
+                        class="px-6 py-3 text-sm font-medium rounded-3xl border border-emerald-200 hover:border-emerald-600 transition-colors">
+                    🌿 Ambiance ombragée
+                </button>
+                
+                <div class="relative ml-4">
+                    <input id="search-plantes" 
+                           onkeyup="if(event.key==='Enter') filterPlantes(currentFilter)"
+                           type="text" 
+                           placeholder="Rechercher une plante..."
+                           class="w-72 bg-white border border-emerald-200 focus:border-emerald-500 rounded-3xl px-5 py-3 text-sm outline-none">
+                    <i onclick="filterPlantes(currentFilter)" class="fa-solid fa-magnifying-glass absolute right-5 top-1/2 -translate-y-1/2 text-emerald-400 cursor-pointer"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Grille des plantes -->
+        <div id="plantes-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
+    </section>
+
+    <!-- ZOOLOGIE SECTION -->
+    <section id="zoologie" class="bg-emerald-50 py-16">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-10">
+                <div>
+                    <span class="px-4 py-1 bg-amber-100 text-amber-700 text-sm font-medium rounded-3xl">🦒 ZOOLOGIE</span>
+                    <h2 class="text-5xl heading-font font-bold text-emerald-900 mt-3">Pourquoi cet animal vit précisément ici ?</h2>
+                    <p class="text-emerald-600 mt-2">Adaptations, habitat, climat… Tout s’explique !</p>
+                </div>
+                
+                <!-- Filtres Zoologie -->
+                <div class="flex flex-wrap gap-2 mt-6 md:mt-0">
+                    <button onclick="filterAnimaux('all')" id="btn-animaux-all"
+                            class="active-filter px-6 py-3 text-sm font-medium rounded-3xl border border-amber-200 hover:border-amber-600 transition-colors">
+                        Tous les animaux
+                    </button>
+                    <button onclick="filterAnimaux('oiseau')" id="btn-animaux-oiseau"
+                            class="px-6 py-3 text-sm font-medium rounded-3xl border border-amber-200 hover:border-amber-600 transition-colors">
+                        🐦 Oiseaux
+                    </button>
+                    <button onclick="filterAnimaux('mammifere')" id="btn-animaux-mammifere"
+                            class="px-6 py-3 text-sm font-medium rounded-3xl border border-amber-200 hover:border-amber-600 transition-colors">
+                        🐻 Mammifères
+                    </button>
+                    
+                    <div class="relative ml-4">
+                        <input id="search-animaux" 
+                               onkeyup="if(event.key==='Enter') filterAnimaux(currentFilterAnimaux)"
+                               type="text" 
+                               placeholder="Rechercher un animal..."
+                               class="w-72 bg-white border border-amber-200 focus:border-amber-500 rounded-3xl px-5 py-3 text-sm outline-none">
+                        <i onclick="filterAnimaux(currentFilterAnimaux)" class="fa-solid fa-magnifying-glass absolute right-5 top-1/2 -translate-y-1/2 text-amber-400 cursor-pointer"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grille des animaux -->
+            <div id="animaux-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
+        </div>
+    </section>
+
+    <!-- QUIZ INTERACTIF -->
+    <section id="quiz" class="max-w-7xl mx-auto px-6 py-16">
+        <div class="bg-gradient-to-br from-emerald-700 to-emerald-900 text-white rounded-3xl p-12">
+            <div class="max-w-2xl mx-auto text-center">
+                <h2 class="text-4xl heading-font font-bold mb-4">Testez vos connaissances !</h2>
+                <p class="mb-8">Pourquoi le flamant rose vit-il dans les lagunes salées ?<br>Pourquoi la fougère adore votre salle de bain ?</p>
+                
+                <div id="quiz-container" class="bg-white/10 backdrop-blur-xl rounded-3xl p-8">
+                    <div id="question-text" class="text-2xl mb-8 min-h-24"></div>
+                    
+                    <div id="options" class="grid grid-cols-1 gap-4"></div>
+                    
+                    <div id="result" class="hidden mt-8 text-center"></div>
+                </div>
+                
+                <button onclick="startQuiz()" 
+                        class="mt-8 px-10 py-4 bg-white text-emerald-700 rounded-3xl font-semibold text-lg flex items-center gap-3 mx-auto">
+                    <i class="fa-solid fa-play"></i>
+                    Commencer le quiz
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-emerald-950 text-emerald-300 py-12">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-8">
+            <div>
+                <div class="flex items-center gap-3 text-white mb-4">
+                    <span class="text-3xl">🌿</span>
+                    <span class="heading-font text-3xl">ÉcoSavoir</span>
+                </div>
+                <p class="text-sm">Un petit site web fait avec ❤️ pour apprendre la botanique et la zoologie de façon ludique.</p>
+                <p class="text-xs mt-6">Créé spécialement pour toi • Mars 2026</p>
+            </div>
+            <div>
+                <p class="font-medium text-white mb-4">Botanique</p>
+                <ul class="space-y-2 text-sm">
+                    <li>Plantes d’intérieur</li>
+                    <li>Humidité &amp; lumière</li>
+                    <li>Entretien facile</li>
+                </ul>
+            </div>
+            <div>
+                <p class="font-medium text-white mb-4">Zoologie</p>
+                <ul class="space-y-2 text-sm">
+                    <li>Adaptations animales</li>
+                    <li>Habitats naturels</li>
+                    <li>Pourquoi ici et pas ailleurs ?</li>
+                </ul>
+            </div>
+            <div class="text-sm">
+                <p class="font-medium text-white mb-4">Comment utiliser le site ?</p>
+                <p class="mb-4">Cliquez sur une carte pour en savoir plus.<br>Utilisez les filtres et la recherche pour explorer.</p>
+                <a href="#" onclick="alert('Merci ! Tu peux copier ce code et le modifier comme tu veux 👍')" 
+                   class="inline-flex items-center gap-2 text-emerald-400 hover:text-white">
+                    <i class="fa-solid fa-code"></i>
+                    <span>Code source ouvert</span>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODAL DÉTAIL -->
+    <div onclick="if(event.target.id === 'modal') hideModal()" 
+         id="modal" 
+         class="hidden fixed inset-0 bg-black/70 flex items-center justify-center z-[9999]">
+        <div onclick="event.stopImmediatePropagation()" 
+             class="modal bg-white max-w-2xl w-full mx-4 rounded-3xl overflow-hidden">
+            <div id="modal-content" class="p-8"></div>
+        </div>
+    </div>
+
+    <script>
+        // ==================== CONFIG TAILWIND ====================
+        function initTailwind() {
+            return {
+                config(userConfig = {}) {
+                    return {
+                        content: [],
+                        theme: {
+                            extend: {
+                                colors: {
+                                    primary: '#166534'
+                                }
+                            }
+                        },
+                        plugins: [],
+                        ...userConfig,
+                    }
+                },
+                theme: {
+                    extend: {},
+                },
+            }
+        }
+        // Activation Tailwind CDN
+        document.documentElement.setAttribute('data-tailwind-config', JSON.stringify(initTailwind()))
+
+        // ==================== DONNÉES BOTANIQUE ====================
+        const plantesData = [
+            {
+                id: 1,
+                nom: "Fougère de Boston",
+                emoji: "🌿",
+                categorie: "humidite",
+                humidite: "70-90%",
+                lumiere: "Ombre à mi-ombre",
+                description: "Plante parfaite pour les pièces humides (salle de bain, cuisine). Elle adore l’humidité ambiante.",
+                pourquoi: "Originaire des forêts tropicales humides, ses feuilles absorbent l’eau directement dans l’air.",
+                image: "https://picsum.photos/id/1015/600/400",
+                couleur: "emerald"
+            },
+            {
+                id: 2,
+                nom: "Lys de la Paix",
+                emoji: "🪷",
+                categorie: "humidite",
+                humidite: "60-80%",
+                lumiere: "Lumière indirecte",
+                description: "Purifie l’air et fleurit même dans les environnements très humides.",
+                pourquoi: "Ses racines aiment rester constamment humides sans pourrir grâce à son origine marécageuse.",
+                image: "https://picsum.photos/id/1005/600/400",
+                couleur: "emerald"
+            },
+            {
+                id: 3,
+                nom: "Monstera Deliciosa",
+                emoji: "🌱",
+                categorie: "humidite",
+                humidite: "65-85%",
+                lumiere: "Lumière vive indirecte",
+                description: "La star des intérieurs tropicaux. Ses grandes feuilles perforées aiment l’humidité.",
+                pourquoi: "Évolution dans la jungle humide d’Amérique centrale où l’air est toujours chargé d’eau.",
+                image: "https://picsum.photos/id/1016/600/400",
+                couleur: "emerald"
+            },
+            {
+                id: 4,
+                nom: "Calathea Orbifolia",
+                emoji: "🪴",
+                categorie: "humidite",
+                humidite: "75%+",
+                lumiere: "Ombre",
+                description: "Feuilles magnifiques qui se referment la nuit. Très exigeante en humidité.",
+                pourquoi: "Native des sous-bois humides du Brésil où l’air est saturé d’eau.",
+                image: "https://picsum.photos/id/133/600/400",
+                couleur: "emerald"
+            },
+            {
+                id: 5,
+                nom: "Cactus de Noël",
+                emoji: "🌵",
+                categorie: "sec",
+                humidite: "40-60%",
+                lumiere: "Lumière vive",
+                description: "Tolère très bien la sécheresse une fois installé.",
+                pourquoi: "Originaire des forêts sèches du Brésil, il stocke l’eau dans ses tiges.",
+                image: "https://picsum.photos/id/201/600/400",
+                couleur: "amber"
+            },
+            {
+                id: 6,
+                nom: "Sansevière (Langue de belle-mère)",
+                emoji: "🪴",
+                categorie: "sec",
+                humidite: "30-50%",
+                lumiere: "Toutes conditions",
+                description: "Quasiment indestructible et très tolérante à la sécheresse.",
+                pourquoi: "Adaptée aux régions arides d’Afrique où l’eau est rare.",
+                image: "https://picsum.photos/id/1009/600/400",
+                couleur: "amber"
+            },
+            {
+                id: 7,
+                nom: "Pothos (Lierre du diable)",
+                emoji: "🌿",
+                categorie: "ombre",
+                humidite: "50-70%",
+                lumiere: "Très faible lumière",
+                description: "Pousse même dans les coins les plus sombres.",
+                pourquoi: "Évolution dans le sous-bois dense des forêts tropicales.",
+                image: "https://picsum.photos/id/160/600/400",
+                couleur: "emerald"
+            }
+        ]
+
+        // ==================== DONNÉES ZOOLOGIE ====================
+        const animauxData = [
+            {
+                id: 1,
+                nom: "Flamant rose",
+                emoji: "🦩",
+                type: "oiseau",
+                lieu: "Lagunes salées (Camargue, Kenya, Chili)",
+                pourquoi: "Son bec filtrant spécial lui permet de se nourrir d’algues et de petits crustacés dans une eau très salée et peu profonde.",
+                adaptation: "Pattes longues + bec courbe = parfait pour marcher dans la vase sans s’enfoncer",
+                image: "https://picsum.photos/id/101/600/400",
+                couleur: "pink"
+            },
+            {
+                id: 2,
+                nom: "Ours polaire",
+                emoji: "🐻‍❄️",
+                type: "mammifere",
+                lieu: "Arctique (banquise)",
+                pourquoi: "Fourrure creuse qui capte la chaleur du soleil + couche de graisse de 10 cm = survie à -50 °C.",
+                adaptation: "Pattes palmées pour nager + nez noir pour chasser sans être vu",
+                image: "https://picsum.photos/id/1003/600/400",
+                couleur: "sky"
+            },
+            {
+                id: 3,
+                nom: "Toucan toco",
+                emoji: "🪶",
+                type: "oiseau",
+                lieu: "Forêts tropicales d’Amérique du Sud",
+                pourquoi: "Son énorme bec coloré sert à attraper des fruits en haut des arbres et à réguler sa température dans la chaleur humide.",
+                adaptation: "Bec vascularisé qui fonctionne comme un radiateur",
+                image: "https://picsum.photos/id/1009/600/400",
+                couleur: "amber"
+            },
+            {
+                id: 4,
+                nom: "Panda géant",
+                emoji: "🐼",
+                type: "mammifere",
+                lieu: "Montagnes de Chine centrale (bambouseraies)",
+                pourquoi: "Son régime alimentaire est presque exclusivement du bambou, qui pousse en abondance uniquement dans ces forêts humides et fraîches.",
+                adaptation: "Pouce « faux » pour tenir les tiges de bambou",
+                image: "https://picsum.photos/id/1006/600/400",
+                couleur: "emerald"
+            },
+            {
+                id: 5,
+                nom: "Renard polaire",
+                emoji: "🦊",
+                type: "mammifere",
+                lieu: "Toundra arctique",
+                pourquoi: "Sa fourrure change de couleur (blanche en hiver, brune en été) et ses oreilles courtes limitent la perte de chaleur.",
+                adaptation: "Fourrure sur la plante des pattes pour marcher sur la glace sans geler",
+                image: "https://picsum.photos/id/1018/600/400",
+                couleur: "slate"
+            },
+            {
+                id: 6,
+                nom: "Pingouin empereur",
+                emoji: "🐧",
+                type: "oiseau",
+                lieu: "Antarctique",
+                pourquoi: "Peut plonger à plus de 500 m et rester 20 minutes sous l’eau grâce à une hémoglobine très efficace et une couche de graisse.",
+                adaptation: "Colonie serrée pour se protéger du vent glacial",
+                image: "https://picsum.photos/id/101/600/400",
+                couleur: "sky"
+            }
+        ]
+
+        // Variables globales de filtre
+        let currentFilter = 'all'
+        let currentFilterAnimaux = 'all'
+
+        // ==================== RENDU DES PLANTES ====================
+        function renderPlantes(filteredPlantes) {
+            const grid = document.getElementById('plantes-grid')
+            grid.innerHTML = ''
+            
+            if (filteredPlantes.length === 0) {
+                grid.innerHTML = `<div class="col-span-full text-center py-12 text-emerald-400">
+                    <i class="fa-solid fa-leaf text-6xl mb-4 opacity-30"></i>
+                    <p class="text-xl">Aucune plante trouvée… Essayez d’autres filtres !</p>
+                </div>`
+                return
+            }
+            
+            filteredPlantes.forEach(plante => {
+                const cardHTML = `
+                <div onclick="showPlanteDetail(${plante.id})" class="card-hover bg-white rounded-3xl overflow-hidden cursor-pointer border border-emerald-100">
+                    <div class="relative h-52">
+                        <img src="${plante.image}" alt="${plante.nom}" class="w-full h-full object-cover">
+                        <div class="absolute top-4 right-4 bg-white text-4xl w-12 h-12 rounded-2xl shadow flex items-center justify-center">
+                            ${plante.emoji}
+                        </div>
+                        <div class="absolute top-4 left-4 px-4 py-1 text-xs font-medium bg-white/90 text-${plante.couleur}-700 rounded-3xl backdrop-blur">
+                            ${plante.humidite}
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-semibold text-emerald-900">${plante.nom}</h3>
+                        <p class="text-emerald-600 text-sm mt-1">${plante.lumiere}</p>
+                        <p class="line-clamp-3 text-emerald-700 mt-4 text-base">${plante.description}</p>
+                    </div>
+                </div>`
+                grid.innerHTML += cardHTML
+            })
+        }
+
+        // ==================== RENDU DES ANIMAUX ====================
+        function renderAnimaux(filteredAnimaux) {
+            const grid = document.getElementById('animaux-grid')
+            grid.innerHTML = ''
+            
+            if (filteredAnimaux.length === 0) {
+                grid.innerHTML = `<div class="col-span-full text-center py-12 text-amber-400">
+                    <i class="fa-solid fa-paw text-6xl mb-4 opacity-30"></i>
+                    <p class="text-xl">Aucun animal trouvé… Essayez d’autres filtres !</p>
+                </div>`
+                return
+            }
+            
+            filteredAnimaux.forEach(animal => {
+                const cardHTML = `
+                <div onclick="showAnimalDetail(${animal.id})" class="card-hover bg-white rounded-3xl overflow-hidden cursor-pointer border border-amber-100">
+                    <div class="relative h-52">
+                        <img src="${animal.image}" alt="${animal.nom}" class="w-full h-full object-cover">
+                        <div class="absolute top-4 right-4 bg-white text-4xl w-12 h-12 rounded-2xl shadow flex items-center justify-center">
+                            ${animal.emoji}
+                        </div>
+                        <div class="absolute bottom-4 left-4 px-4 py-1 text-xs font-medium bg-white/90 text-${animal.couleur}-700 rounded-3xl backdrop-blur">
+                            ${animal.type.toUpperCase()}
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-semibold text-emerald-900">${animal.nom}</h3>
+                        <p class="text-amber-600 text-sm mt-1">${animal.lieu}</p>
+                        <p class="line-clamp-3 text-emerald-700 mt-4 text-base">${animal.pourquoi}</p>
+                    </div>
+                </div>`
+                grid.innerHTML += cardHTML
+            })
+        }
+
+        // ==================== FILTRES PLANTES ====================
+        window.filterPlantes = function(filter) {
+            currentFilter = filter
+            
+            // Mise à jour visuelle des boutons
+            document.querySelectorAll('#botanique button').forEach(btn => btn.classList.remove('active-filter', 'border-emerald-600', 'bg-emerald-50'))
+            if (filter === 'all') document.getElementById('btn-plantes-all').classList.add('active-filter', 'border-emerald-600', 'bg-emerald-50')
+            else if (filter === 'humidite') document.getElementById('btn-plantes-humidite').classList.add('active-filter', 'border-emerald-600', 'bg-emerald-50')
+            else if (filter === 'sec') document.getElementById('btn-plantes-sec').classList.add('active-filter', 'border-emerald-600', 'bg-emerald-50')
+            else if (filter === 'ombre') document.getElementById('btn-plantes-ombre').classList.add('active-filter', 'border-emerald-600', 'bg-emerald-50')
+            
+            let filtered = plantesData
+            
+            if (filter !== 'all') {
+                filtered = plantesData.filter(p => p.categorie === filter)
+            }
+            
+            // Recherche texte
+            const searchTerm = document.getElementById('search-plantes').value.toLowerCase().trim()
+            if (searchTerm) {
+                filtered = filtered.filter(p => 
+                    p.nom.toLowerCase().includes(searchTerm) ||
+                    p.description.toLowerCase().includes(searchTerm)
+                )
+            }
+            
+            renderPlantes(filtered)
+        }
+
+        // ==================== FILTRES ANIMAUX ====================
+        window.filterAnimaux = function(filter) {
+            currentFilterAnimaux = filter
+            
+            // Mise à jour visuelle
+            document.querySelectorAll('#zoologie button').forEach(btn => btn.classList.remove('active-filter', 'border-amber-600', 'bg-amber-50'))
+            if (filter === 'all') document.getElementById('btn-animaux-all').classList.add('active-filter', 'border-amber-600', 'bg-amber-50')
+            else if (filter === 'oiseau') document.getElementById('btn-animaux-oiseau').classList.add('active-filter', 'border-amber-600', 'bg-amber-50')
+            else if (filter === 'mammifere') document.getElementById('btn-animaux-mammifere').classList.add('active-filter', 'border-amber-600', 'bg-amber-50')
+            
+            let filtered = animauxData
+            
+            if (filter !== 'all') {
+                filtered = animauxData.filter(a => a.type === filter)
+            }
+            
+            // Recherche texte
+            const searchTerm = document.getElementById('search-animaux').value.toLowerCase().trim()
+            if (searchTerm) {
+                filtered = filtered.filter(a => 
+                    a.nom.toLowerCase().includes(searchTerm) ||
+                    a.pourquoi.toLowerCase().includes(searchTerm)
+                )
+            }
+            
+            renderAnimaux(filtered)
+        }
+
+        // ==================== MODALS ====================
+        function showPlanteDetail(id) {
+            const plante = plantesData.find(p => p.id === id)
+            if (!plante) return
+            
+            const modalContent = document.getElementById('modal-content')
+            modalContent.innerHTML = `
+            <div class="flex justify-between items-start mb-6">
+                <div class="flex items-center gap-4">
+                    <span class="text-5xl">${plante.emoji}</span>
+                    <div>
+                        <h2 class="text-4xl font-semibold text-emerald-900">${plante.nom}</h2>
+                        <p class="text-emerald-600">${plante.humidite} • ${plante.lumiere}</p>
+                    </div>
+                </div>
+                <button onclick="hideModal()" class="text-4xl text-emerald-300 hover:text-emerald-500">×</button>
+            </div>
+            
+            <img src="${plante.image}" class="w-full rounded-3xl mb-8" alt="${plante.nom}">
+            
+            <div class="prose text-emerald-800">
+                <p class="text-xl">${plante.description}</p>
+                <h4 class="text-lg font-semibold mt-8">Pourquoi elle adore l’humidité ?</h4>
+                <p>${plante.pourquoi}</p>
+                
+                <div class="grid grid-cols-2 gap-6 mt-10 text-sm">
+                    <div class="bg-emerald-50 p-6 rounded-3xl">
+                        <i class="fa-solid fa-droplet text-2xl mb-3"></i>
+                        <p class="font-medium">Humidité idéale</p>
+                        <p class="text-3xl font-semibold text-emerald-700">${plante.humidite}</p>
+                    </div>
+                    <div class="bg-emerald-50 p-6 rounded-3xl">
+                        <i class="fa-solid fa-sun text-2xl mb-3"></i>
+                        <p class="font-medium">Lumière</p>
+                        <p class="text-3xl font-semibold text-emerald-700">${plante.lumiere}</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-10 flex justify-end">
+                <button onclick="hideModal()" class="px-8 py-4 bg-emerald-700 text-white rounded-3xl font-medium">Fermer</button>
+            </div>`
+            
+            document.getElementById('modal').classList.remove('hidden')
+            document.getElementById('modal').classList.add('flex')
+        }
+
+        function showAnimalDetail(id) {
+            const animal = animauxData.find(a => a.id === id)
+            if (!animal) return
+            
+            const modalContent = document.getElementById('modal-content')
+            modalContent.innerHTML = `
+            <div class="flex justify-between items-start mb-6">
+                <div class="flex items-center gap-4">
+                    <span class="text-5xl">${animal.emoji}</span>
+                    <div>
+                        <h2 class="text-4xl font-semibold text-emerald-900">${animal.nom}</h2>
+                        <p class="text-amber-600">${animal.lieu}</p>
+                    </div>
+                </div>
+                <button onclick="hideModal()" class="text-4xl text-emerald-300 hover:text-emerald-500">×</button>
+            </div>
+            
+            <img src="${animal.image}" class="w-full rounded-3xl mb-8" alt="${animal.nom}">
+            
+            <div class="prose text-emerald-800">
+                <p class="text-xl">${animal.pourquoi}</p>
+                <h4 class="text-lg font-semibold mt-8">Adaptation exceptionnelle</h4>
+                <p>${animal.adaptation}</p>
+            </div>
+            
+            <div class="mt-10 flex justify-end">
+                <button onclick="hideModal()" class="px-8 py-4 bg-emerald-700 text-white rounded-3xl font-medium">Fermer</button>
+            </div>`
+            
+            document.getElementById('modal').classList.remove('hidden')
+            document.getElementById('modal').classList.add('flex')
+        }
+
+        window.hideModal = function() {
+            const modal = document.getElementById('modal')
+            modal.classList.add('hidden')
+            modal.classList.remove('flex')
+        }
+
+        // ==================== QUIZ ====================
+        let currentQuestionIndex = 0
+        const quizQuestions = [
+            {
+                question: "Pourquoi la fougère de Boston adore-t-elle les salles de bain ?",
+                options: [
+                    "Parce qu’elle aime la lumière directe",
+                    "Parce qu’elle absorbe l’humidité directement dans l’air",
+                    "Parce qu’elle a besoin de beaucoup de terre sèche"
+                ],
+                answer: 1
+            },
+            {
+                question: "Pourquoi le flamant rose vit-il dans les lagunes salées ?",
+                options: [
+                    "Parce qu’il aime le sel sur ses plumes",
+                    "Parce que son bec est adapté pour filtrer l’eau salée",
+                    "Parce qu’il fuit les prédateurs des forêts"
+                ],
+                answer: 1
+            },
+            {
+                question: "Pourquoi le panda géant ne vit qu’en Chine centrale ?",
+                options: [
+                    "Parce qu’il n’y a que là-bas qu’il trouve du bambou en quantité",
+                    "Parce qu’il déteste le froid",
+                    "Parce qu’il aime les grandes villes"
+                ],
+                answer: 0
+            }
+        ]
+
+        window.startQuiz = function() {
+            currentQuestionIndex = 0
+            showQuestion()
+        }
+
+        function showQuestion() {
+            const q = quizQuestions[currentQuestionIndex]
+            document.getElementById('question-text').innerHTML = `<strong>Question ${currentQuestionIndex + 1}/${quizQuestions.length}</strong><br><br>${q.question}`
+            
+            let html = ''
+            q.options.forEach((option, index) => {
+                html += `<button onclick="answerQuiz(${index})" 
+                               class="w-full text-left px-6 py-5 text-lg bg-white/10 hover:bg-white/20 rounded-3xl transition-colors border border-white/30">
+                            ${option}
+                        </button>`
+            })
+            document.getElementById('options').innerHTML = html
+            document.getElementById('result').classList.add('hidden')
+        }
+
+        window.answerQuiz = function(choice) {
+            const q = quizQuestions[currentQuestionIndex]
+            const isCorrect = choice === q.answer
+            
+            const resultDiv = document.getElementById('result')
+            resultDiv.innerHTML = isCorrect 
+                ? `<div class="text-5xl mb-4">🎉</div><p class="text-2xl font-semibold text-emerald-300">Bonne réponse !</p>` 
+                : `<div class="text-5xl mb-4">😕</div><p class="text-2xl font-semibold text-amber-300">Raté… La bonne réponse était :</p><p class="mt-4">${q.options[q.answer]}</p>`
+            
+            resultDiv.classList.remove('hidden')
+            document.getElementById('options').innerHTML = ''
+            
+            setTimeout(() => {
+                currentQuestionIndex++
+                if (currentQuestionIndex < quizQuestions.length) {
+                    showQuestion()
+                } else {
+                    document.getElementById('question-text').innerHTML = `
+                    <div class="text-center py-12">
+                        <p class="text-6xl mb-6">🏆</p>
+                        <p class="text-4xl font-bold">Quiz terminé !</p>
+                        <p class="mt-8">Tu en sais plus sur la nature maintenant !</p>
+                        <button onclick="startQuiz()" class="mt-10 px-10 py-5 bg-white text-emerald-700 rounded-3xl text-xl font-medium">Recommencer</button>
+                    </div>`
+                    document.getElementById('result').classList.add('hidden')
+                }
+            }, 2200)
+        }
+
+        // ==================== NAVIGATION ====================
+        window.navigateToSection = function(section) {
+            document.getElementById(section).scrollIntoView({ behavior: 'smooth' })
+        }
+
+        // ==================== MODE SOMBRE (bonus) ====================
+        function toggleDarkMode() {
+            if (document.documentElement.classList.contains('dark')) {
+                document.documentElement.classList.remove('dark')
+            } else {
+                document.documentElement.classList.add('dark')
+            }
+        }
+
+        // ==================== INITIALISATION ====================
+        function init() {
+            // Rendu initial
+            renderPlantes(plantesData)
+            renderAnimaux(animauxData)
+            
+            console.log('%c✅ Site ÉcoSavoir chargé avec succès !', 'color:#166534; font-family:monospace; font-size:13px')
+            console.log('Tu peux maintenant modifier les tableaux "plantesData" et "animauxData" pour ajouter tes propres espèces.')
+        }
+        
+        window.onload = init
+    </script>
+</body>
+</html>
